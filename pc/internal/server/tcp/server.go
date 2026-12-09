@@ -168,8 +168,7 @@ func (s *Server) handleConnection(conn net.Conn) {
 			return
 		}
 
-		log.Println("Received message:")
-		log.Println(&msg)
+		log.Printf("Received message: type=%T", msg.GetEvent())
 
 		s.routeMessage(sess, &msg)
 	}
