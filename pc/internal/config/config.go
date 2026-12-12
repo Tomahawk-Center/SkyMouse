@@ -43,13 +43,3 @@ func validate(cfg *Config) error {
 	}
 	return nil
 }
-
-func (cfg *Config) SaveConfig(w io.Writer) error {
-	encoder := yaml.NewEncoder(w)
-	err := encoder.Encode(cfg)
-	_ = encoder.Close()
-	if err != nil {
-		return err
-	}
-	return nil
-}
