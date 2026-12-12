@@ -182,7 +182,6 @@ func (e *Emulator) handleClick(ev *protoapi.ClickEvent) {
 
 func (e *Emulator) handleScroll(ev *protoapi.ScrollEvent) {
 	delta := int(ev.DeltaY)
-	log.Println("DeltaY:", ev.DeltaY)
 
 	switch {
 	case ev.DeltaY > 0:
