@@ -317,6 +317,7 @@ private fun SettingsContent(
             )
             HapticSlider(
                 value = settingsState.scrollMultiplier.toFloat(),
+                steps = 8,
                 onValueChange = { onScrollMultiplierChange(it.toInt()) },
                 valueRange = 1.0f..10.0f,
                 getHapticBucket = { it.toInt() },
