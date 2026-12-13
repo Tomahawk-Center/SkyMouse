@@ -32,7 +32,9 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.rememberSliderState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -551,6 +553,7 @@ fun HapticSlider(
     getHapticBucket: (Float) -> Int,
     isEdge: (Float) -> Boolean,
     modifier: Modifier = Modifier,
+    steps: Int = 0,
     enabled: Boolean = true,
     onValueChangeFinished: (() -> Unit)? = null
 ) {
@@ -558,11 +561,20 @@ fun HapticSlider(
     var lastHapticValue by remember { mutableIntStateOf(getHapticBucket(value)) }
     var hasVibratedOnEdge by remember { mutableStateOf(false) }
 
-    Slider(
+    val sliderState = rememberSliderState(
         value = value,
-        enabled = enabled,
-        onValueChangeFinished = onValueChangeFinished,
+        steps = steps,
+        trackRange = valueRange,
+    )
+
+    LaunchedEffect(value) {
+        sliderState.value = value
+    }
+
+    Slider(
+        state = sliderState,
         onValueChange = { newValue ->
+            sliderState.value = newValue
             val currentBucket = getHapticBucket(newValue)
 
             if (isEdge(newValue)) {
@@ -579,7 +591,8 @@ fun HapticSlider(
             }
             onValueChange(newValue)
         },
-        valueRange = valueRange,
-        modifier = modifier
+        modifier = modifier,
+        onValueChangeFinished = onValueChangeFinished,
+        enabled = enabled,
     )
 }
