@@ -14,13 +14,13 @@ type Config struct {
 
 func LoadConfig(r io.Reader) (*Config, error) {
 	var cfg Config
+	setDefaults(&cfg)
+
 	decoder := yaml.NewDecoder(r)
 	err := decoder.Decode(&cfg)
 	if err != nil {
 		return nil, err
 	}
-
-	setDefaults(&cfg)
 
 	err = validate(&cfg)
 	if err != nil {
