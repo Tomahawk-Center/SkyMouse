@@ -10,7 +10,6 @@ import (
 type Config struct {
 	ServerIp string `yaml:"server_ip"`
 	TcpPort  int    `yaml:"tcp_port"`
-	LogPath  string `yaml:"log_path"`
 }
 
 func LoadConfig(r io.Reader) (*Config, error) {
@@ -32,10 +31,6 @@ func LoadConfig(r io.Reader) (*Config, error) {
 }
 
 func setDefaults(cfg *Config) {
-	if cfg.LogPath == "" {
-		cfg.LogPath = "skymouse.log"
-	}
-
 	if cfg.TcpPort == 0 {
 		cfg.TcpPort = 10_000
 	}
