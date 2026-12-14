@@ -12,15 +12,17 @@
 
 
 ## How to start up the server
+Run executable and give access to local network in firewall popup
+
+---
+
+## How to configure the server
 create config.yaml file near of the server.exe  
 config fields:  
 ``` yaml
-server_ip: "" # put the mashine IP or "" to listen all interfaces (not required field)
+server_ip: "" # put the machine IP or "" to listen all interfaces (not required field)
 tcp_port: 10000 # port to connect to the server (not required field)
-log_path: "skymouse.log" # path to the log file (not required field)
 ```
-
----
 
 ### Server start up flags
 `--help` — Print auto-generated help for all flags  
@@ -28,7 +30,9 @@ log_path: "skymouse.log" # path to the log file (not required field)
 `--config` — Path to the YAML config file  
 `--version` — Print Protobuf contract version
 
-#### Command to generate proto for Kotlin & Go  
+---
+
+### Command to generate proto for Kotlin & Go  
 run in repo root:  
 ```sh
 protoc --proto_path=proto \
