@@ -30,6 +30,19 @@ func LoadConfig(r io.Reader) (*Config, error) {
 	return &cfg, nil
 }
 
+func DefaultConfig() (*Config, error) {
+	var cfg Config
+
+	setDefaults(&cfg)
+
+	err := validate(&cfg)
+	if err != nil {
+		return nil, errors.New("config validation failed: " + err.Error())
+	}
+
+	return &cfg, nil
+}
+
 func setDefaults(cfg *Config) {
 	if cfg.TcpPort == 0 {
 		cfg.TcpPort = 10_000

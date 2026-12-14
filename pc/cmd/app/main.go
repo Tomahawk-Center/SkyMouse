@@ -1,6 +1,7 @@
 package main
 
 import (
+	"errors"
 	"flag"
 	"fmt"
 	"io"
@@ -45,18 +46,29 @@ func main() {
 		log.SetOutput(w)
 	}
 
+	var cfg *config.Config
+
 	configFile, err := os.Open(*cfgPathFlag)
-	if err != nil {
-		log.Fatal(err)
-	}
+	if err == nil {
 
-	cfg, err := config.LoadConfig(configFile)
-	if err != nil {
-		log.Fatal(err)
-	}
+		cfg, err = config.LoadConfig(configFile)
+		if err != nil {
+			log.Fatal(err)
+		}
 
-	err = configFile.Close()
-	if err != nil {
+		err = configFile.Close()
+		if err != nil {
+			log.Fatal(err)
+		}
+
+	} else if errors.Is(err, os.ErrNotExist) {
+
+		cfg, err = config.DefaultConfig()
+		if err != nil {
+			log.Fatal(err)
+		}
+
+	} else if err != nil {
 		log.Fatal(err)
 	}
 
