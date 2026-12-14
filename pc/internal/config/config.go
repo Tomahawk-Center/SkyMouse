@@ -40,6 +40,9 @@ func validate(cfg *Config) error {
 	// cfg.ServerIp may be "", it's ok
 	if cfg.TcpPort == 0 {
 		return errors.New("tcp_port is required")
+	} else if cfg.TcpPort < 1024 || cfg.TcpPort > 49151 {
+		return errors.New("tcp_port must be between 1024 and 49151")
 	}
+
 	return nil
 }
