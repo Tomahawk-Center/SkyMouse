@@ -16,7 +16,7 @@ create config.yaml file near of the server.exe
 config fields:  
 ``` yaml
 server_ip: "" # put the mashine IP or "" to listen all interfaces (not required field)
-tcp_port: 10000 # port to connect to the server (required field)
+tcp_port: 10000 # port to connect to the server (not required field)
 log_path: "skymouse.log" # path to the log file (not required field)
 ```
 
