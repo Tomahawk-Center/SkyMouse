@@ -296,10 +296,7 @@ fun ControlScreen(
     }
 
     if (viewModel.isScaleSheetShown) {
-        if (!(Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && SdkExtensions.getExtensionVersion(
-                Build.VERSION_CODES.S
-            ) >= 13)
-        ) {
+        if (SdkExtensions.getExtensionVersion(Build.VERSION_CODES.S) < 13) {
             viewModel.isScaleSheetShown = false
             return
         }
@@ -363,7 +360,7 @@ fun ControlScreen(
     }
 
     if (viewModel.isCommandSheetShown) {
-        if (!(Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && SdkExtensions.getExtensionVersion(Build.VERSION_CODES.S) >= 13)) {
+        if (SdkExtensions.getExtensionVersion(Build.VERSION_CODES.S) < 13) {
             viewModel.isCommandSheetShown = false
             return
         }
@@ -437,10 +434,7 @@ fun ControlScreen(
     }
 
     if (viewModel.isPingCheckSheetShown) {
-        if (!(Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && SdkExtensions.getExtensionVersion(
-                Build.VERSION_CODES.S
-            ) >= 13)
-        ) {
+        if (SdkExtensions.getExtensionVersion(Build.VERSION_CODES.S) < 13) {
             viewModel.isPingCheckSheetShown = false
             return
         }

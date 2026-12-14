@@ -3,9 +3,7 @@ package com.skymouse.skymouseclient.ui.control
 import android.app.Application
 import android.content.ClipboardManager
 import android.content.Context
-import android.os.Build
 import android.os.VibrationEffect
-import android.os.Vibrator
 import android.os.VibratorManager
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -51,13 +49,7 @@ class ControlViewModel(
     val udpPingState = pingManager.udpState
     val tcpPingState = pingManager.tcpState
 
-    private val vibrator = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-        val vibratorManager = application.getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as VibratorManager
-        vibratorManager.defaultVibrator
-    } else {
-        @Suppress("DEPRECATION")
-        application.getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
-    }
+    private val vibrator = (application.getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as VibratorManager).defaultVibrator
 
     private val gyroscopeProvider = GyroscopeProvider(application) { dx, dy ->
         onMouseMove(dx, dy)
@@ -116,11 +108,7 @@ class ControlViewModel(
             pressedButtons.add(button)
 
             if (isFirstButton) {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                    vibrateLocal(VibrationEffect.EFFECT_CLICK, VibrationEffect.Composition.PRIMITIVE_CLICK, 0.7f)
-                } else {
-                    vibrateLocal(VibrationEffect.EFFECT_CLICK, 0, 0.8f)
-                }
+                vibrateLocal(VibrationEffect.EFFECT_CLICK, VibrationEffect.Composition.PRIMITIVE_CLICK, 0.7f)
 
                 holdVibrationJob?.cancel()
                 if (settingsState.value.vibrationEnabled && settingsState.value.longPressVibrationEnabled) {
@@ -142,15 +130,11 @@ class ControlViewModel(
                     viewModelScope.launch {
                         delay(5.milliseconds)
 
-                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                            vibrateLocal(
-                                VibrationEffect.EFFECT_TICK,
-                                VibrationEffect.Composition.PRIMITIVE_LOW_TICK,
-                                0.5f
-                            )
-                        } else {
-                            vibrateLocal(VibrationEffect.EFFECT_TICK, 0, 0.5f)
-                        }
+                        vibrateLocal(
+                            VibrationEffect.EFFECT_TICK,
+                            VibrationEffect.Composition.PRIMITIVE_LOW_TICK,
+                            0.5f
+                        )
                     }
 
                 }
@@ -176,11 +160,8 @@ class ControlViewModel(
     }
 
     fun onScrollUpClicked() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            vibrateLocal(VibrationEffect.EFFECT_TICK, VibrationEffect.Composition.PRIMITIVE_LOW_TICK, 1f)
-        } else {
-            vibrateLocal(VibrationEffect.EFFECT_TICK, 0, 1f)
-        }
+        vibrateLocal(VibrationEffect.EFFECT_TICK, VibrationEffect.Composition.PRIMITIVE_LOW_TICK, 1f)
+
         viewModelScope.launch {
             val message = com.skymouse.skymouseclient.proto.messageToServer {
                 emulatorEvent = emulatorEvent {
@@ -195,11 +176,8 @@ class ControlViewModel(
     }
 
     fun onScrollDownClicked() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            vibrateLocal(VibrationEffect.EFFECT_TICK, VibrationEffect.Composition.PRIMITIVE_LOW_TICK, 1f)
-        } else {
-            vibrateLocal(VibrationEffect.EFFECT_TICK, 0, 1f)
-        }
+        vibrateLocal(VibrationEffect.EFFECT_TICK, VibrationEffect.Composition.PRIMITIVE_LOW_TICK, 1f)
+
         viewModelScope.launch {
             val message = com.skymouse.skymouseclient.proto.messageToServer {
                 emulatorEvent = emulatorEvent {
@@ -231,7 +209,7 @@ class ControlViewModel(
 
     private fun vibrateLocal(effectId: Int, primitiveId: Int, intensity: Float = 0.6f) {
         if (!settingsState.value.vibrationEnabled) return
-        val effect = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && vibrator.areAllPrimitivesSupported(primitiveId)) {
+        val effect = if (vibrator.areAllPrimitivesSupported(primitiveId)) {
             VibrationEffect.startComposition().addPrimitive(primitiveId, intensity).compose()
         } else {
             VibrationEffect.createPredefined(effectId)

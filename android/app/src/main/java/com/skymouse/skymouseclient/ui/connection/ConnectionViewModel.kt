@@ -2,9 +2,7 @@ package com.skymouse.skymouseclient.ui.connection
 
 import android.app.Application
 import android.content.Context
-import android.os.Build
 import android.os.VibrationEffect
-import android.os.Vibrator
 import android.os.VibratorManager
 import android.widget.Toast
 import androidx.compose.runtime.getValue
@@ -61,13 +59,7 @@ class ConnectionViewModel(application: Application) : AndroidViewModel(applicati
 
     private var hapticJob: Job? = null
 
-    private val vibrator = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-        val vibratorManager = application.getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as VibratorManager
-        vibratorManager.defaultVibrator
-    } else {
-        @Suppress("DEPRECATION")
-        application.getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
-    }
+    private val vibrator = (application.getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as VibratorManager).defaultVibrator
 
     fun onConnectClicked() {
         val portInt = port.toIntOrNull() ?: return
@@ -159,7 +151,7 @@ class ConnectionViewModel(application: Application) : AndroidViewModel(applicati
         if (!SkyMouseManager.settingsState.value.vibrationEnabled) return
         val effect = when (event.type) {
             HapticEventType.EVENT_BORDER_CROSSING -> {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && vibrator.areAllPrimitivesSupported(VibrationEffect.Composition.PRIMITIVE_TICK)) {
+                if (vibrator.areAllPrimitivesSupported(VibrationEffect.Composition.PRIMITIVE_TICK)) {
                     VibrationEffect.startComposition()
                         .addPrimitive(VibrationEffect.Composition.PRIMITIVE_TICK, 0.5f)
                         .compose()
@@ -168,7 +160,7 @@ class ConnectionViewModel(application: Application) : AndroidViewModel(applicati
                 }
             }
             HapticEventType.EVENT_EDGE_HIT -> {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && vibrator.areAllPrimitivesSupported(VibrationEffect.Composition.PRIMITIVE_CLICK)) {
+                if (vibrator.areAllPrimitivesSupported(VibrationEffect.Composition.PRIMITIVE_CLICK)) {
                     VibrationEffect.startComposition()
                         .addPrimitive(VibrationEffect.Composition.PRIMITIVE_CLICK, 1.0f)
                         .compose()

@@ -16,10 +16,8 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -109,13 +107,9 @@ class MainActivity : ComponentActivity() {
             }
             val context = LocalContext.current
 
-            val dynamicColor = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
-
             val baseColorScheme = when {
-                dynamicColor && darkTheme -> dynamicDarkColorScheme(context)
-                dynamicColor && !darkTheme -> dynamicLightColorScheme(context)
-                darkTheme -> darkColorScheme()
-                else -> lightColorScheme()
+                darkTheme -> dynamicDarkColorScheme(context)
+                else -> dynamicLightColorScheme(context)
             }
 
             val colorScheme = if (darkTheme && settingsState.amoledDarkTheme) {
