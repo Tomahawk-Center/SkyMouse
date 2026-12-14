@@ -22,6 +22,7 @@ func LoadConfig(r io.Reader) (*Config, error) {
 	}
 
 	setDefaults(&cfg)
+
 	err = validate(&cfg)
 	if err != nil {
 		return nil, errors.New("config validation failed: " + err.Error())
@@ -34,13 +35,15 @@ func setDefaults(cfg *Config) {
 	if cfg.LogPath == "" {
 		cfg.LogPath = "skymouse.log"
 	}
+
+	if cfg.TcpPort == 0 {
+		cfg.TcpPort = 10_000
+	}
 }
 
 func validate(cfg *Config) error {
 	// cfg.ServerIp may be "", it's ok
-	if cfg.TcpPort == 0 {
-		return errors.New("tcp_port is required")
-	} else if cfg.TcpPort < 1024 || cfg.TcpPort > 49151 {
+	if cfg.TcpPort < 1024 || cfg.TcpPort > 49151 {
 		return errors.New("tcp_port must be between 1024 and 49151")
 	}
 
