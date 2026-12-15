@@ -4,6 +4,7 @@ import android.app.Application
 import android.content.Context
 import androidx.core.content.edit
 import androidx.lifecycle.AndroidViewModel
+import com.skymouse.skymouseclient.data.ScrollMode
 import com.skymouse.skymouseclient.data.SettingsState
 import com.skymouse.skymouseclient.data.SkyMouseManager
 import com.skymouse.skymouseclient.data.ThemeMode
@@ -47,6 +48,22 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
         SkyMouseManager.updateSettings(settingsState.value.copy(scrollMultiplier = newValue))
     }
 
+    fun onScrollModeChange(newValue: ScrollMode) {
+        SkyMouseManager.updateSettings(settingsState.value.copy(scrollMode = newValue))
+    }
+
+    fun onScrollInertiaEnabledChange(newValue: Boolean) {
+        SkyMouseManager.updateSettings(settingsState.value.copy(scrollInertiaEnabled = newValue))
+    }
+
+    fun onVirtualScrollSensitivityChange(newValue: Float) {
+        SkyMouseManager.updateSettings(settingsState.value.copy(virtualScrollSensitivity = newValue))
+    }
+
+    fun onScrollInvertedChange(newValue: Boolean) {
+        SkyMouseManager.updateSettings(settingsState.value.copy(scrollInverted = newValue))
+    }
+
     fun onAutoReconnectChange(newValue: Boolean) {
         SkyMouseManager.updateSettings(settingsState.value.copy(autoReconnect = newValue))
     }
@@ -78,6 +95,10 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
             putBoolean("long_press_vibration_enabled", state.longPressVibrationEnabled)
             putInt("long_press_vibration", state.longPressVibrationLevel)
             putInt("scroll_multiplier", state.scrollMultiplier)
+            putString("scroll_mode", state.scrollMode.name)
+            putBoolean("scroll_inertia_enabled", state.scrollInertiaEnabled)
+            putFloat("virtual_scroll_sensitivity", state.virtualScrollSensitivity)
+            putBoolean("scroll_inverted", state.scrollInverted)
             putBoolean("auto_reconnect", state.autoReconnect)
             putBoolean("auto_connect_on_startup", state.autoConnectOnStartup)
             putString("volume_buttons_action", state.volumeButtonsAction.name)

@@ -11,6 +11,11 @@ enum class ThemeMode {
     DARK
 }
 
+enum class ScrollMode {
+    BUTTONS,
+    VIRTUAL_AREA
+}
+
 data class SettingsState(
     val gyroSensitivity: Float = 4.0f,
     val gyroAcceleration: Float = 2.0f,
@@ -23,6 +28,10 @@ data class SettingsState(
     val longPressVibrationLevel: Int = 1,
 
     val scrollMultiplier: Int = 1,
+    val scrollMode: ScrollMode = ScrollMode.BUTTONS,
+    val scrollInertiaEnabled: Boolean = false,
+    val virtualScrollSensitivity: Float = 1.0f,
+    val scrollInverted: Boolean = false,
 
     val autoReconnect: Boolean = true,
 

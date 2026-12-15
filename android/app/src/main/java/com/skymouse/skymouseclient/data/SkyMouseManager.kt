@@ -27,6 +27,17 @@ object SkyMouseManager {
             longPressVibrationEnabled = prefs.getBoolean("long_press_vibration_enabled", true),
             longPressVibrationLevel = prefs.getInt("long_press_vibration", 1),
             scrollMultiplier = prefs.getInt("scroll_multiplier", 1),
+            scrollMode = try {
+                ScrollMode.valueOf(
+                    prefs.getString("scroll_mode", ScrollMode.BUTTONS.name)
+                        ?: ScrollMode.BUTTONS.name
+                )
+            } catch (_: Exception) {
+                ScrollMode.BUTTONS
+            },
+            scrollInertiaEnabled = prefs.getBoolean("scroll_inertia_enabled", false),
+            virtualScrollSensitivity = prefs.getFloat("virtual_scroll_sensitivity", 1.0f),
+            scrollInverted = prefs.getBoolean("scroll_inverted", false),
             autoReconnect = prefs.getBoolean("auto_reconnect", true),
             autoConnectOnStartup = prefs.getBoolean("auto_connect_on_startup", false),
             volumeButtonsAction = try {
