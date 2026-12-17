@@ -597,3 +597,47 @@ fun HapticSlider(
         enabled = enabled,
     )
 }
+
+@Composable
+fun AnimatedHapticSwitch(
+    checked: Boolean,
+    enabled: Boolean = true,
+    onCheckedChange: (Boolean) -> Unit,
+
+    ) {
+    val haptic = LocalHapticFeedback.current
+
+    Switch(
+        enabled = enabled,
+        checked = checked,
+        onCheckedChange = {
+            if (it) {
+                haptic.performHapticFeedback(HapticFeedbackType.GestureThresholdActivate)
+            } else {
+                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+            }
+            onCheckedChange(it)
+        },
+        thumbContent = {
+            AnimatedContent(
+                targetState = checked,
+                transitionSpec = { fadeIn(tween(100)) togetherWith fadeOut(tween(100)) },
+                label = "switch_thumb_icon"
+            ) { isSelected ->
+                Icon(
+                    imageVector = if (isSelected) Icons.Rounded.Check else Icons.Rounded.Close,
+                    contentDescription = null,
+                    modifier = Modifier.size(SwitchDefaults.IconSize)
+                )
+            }
+        },
+        colors = SwitchDefaults.colors(
+            checkedThumbColor = MaterialTheme.colorScheme.onPrimary,
+            checkedTrackColor = MaterialTheme.colorScheme.primary,
+            checkedIconColor = MaterialTheme.colorScheme.primary,
+            uncheckedThumbColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            uncheckedTrackColor = MaterialTheme.colorScheme.surfaceVariant,
+            uncheckedIconColor = MaterialTheme.colorScheme.surfaceVariant
+        )
+    )
+}
