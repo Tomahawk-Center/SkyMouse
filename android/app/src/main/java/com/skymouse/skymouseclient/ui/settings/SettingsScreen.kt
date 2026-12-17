@@ -203,37 +203,9 @@ private fun SettingsContent(
                     text = "Haptic Feedback",
                     style = MaterialTheme.typography.titleMedium
                 )
-                Switch(
+                AnimatedHapticSwitch(
                     checked = settingsState.vibrationEnabled,
-                    onCheckedChange = {
-                        if (it) {
-                            haptic.performHapticFeedback(HapticFeedbackType.GestureThresholdActivate)
-                        } else {
-                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                        }
-                        onVibrationEnabledChange(it)
-                    },
-                    thumbContent = {
-                        AnimatedContent(
-                            targetState = settingsState.vibrationEnabled,
-                            transitionSpec = { fadeIn(tween(100)) togetherWith fadeOut(tween(100)) },
-                            label = "switch_thumb_icon"
-                        ) { isSelected ->
-                            Icon(
-                                imageVector = if (isSelected) Icons.Rounded.Check else Icons.Rounded.Close,
-                                contentDescription = null,
-                                modifier = Modifier.size(SwitchDefaults.IconSize)
-                            )
-                        }
-                    },
-                    colors = SwitchDefaults.colors(
-                        checkedThumbColor = MaterialTheme.colorScheme.onPrimary,
-                        checkedTrackColor = MaterialTheme.colorScheme.primary,
-                        checkedIconColor = MaterialTheme.colorScheme.primary,
-                        uncheckedThumbColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                        uncheckedTrackColor = MaterialTheme.colorScheme.surfaceVariant,
-                        uncheckedIconColor = MaterialTheme.colorScheme.surfaceVariant
-                    )
+                    onCheckedChange = onVibrationEnabledChange
                 )
             }
 
@@ -253,38 +225,10 @@ private fun SettingsContent(
                         MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
                     }
                 )
-                Switch(
-                    enabled = settingsState.vibrationEnabled,
+                AnimatedHapticSwitch(
                     checked = settingsState.longPressVibrationEnabled,
-                    onCheckedChange = {
-                        if (it) {
-                            haptic.performHapticFeedback(HapticFeedbackType.GestureThresholdActivate)
-                        } else {
-                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                        }
-                        onLongPressVibrationEnabledChange(it)
-                    },
-                    thumbContent = {
-                        AnimatedContent(
-                            targetState = settingsState.longPressVibrationEnabled,
-                            transitionSpec = { fadeIn(tween(100)) togetherWith fadeOut(tween(100)) },
-                            label = "switch_thumb_icon"
-                        ) { isSelected ->
-                            Icon(
-                                imageVector = if (isSelected) Icons.Rounded.Check else Icons.Rounded.Close,
-                                contentDescription = null,
-                                modifier = Modifier.size(SwitchDefaults.IconSize)
-                            )
-                        }
-                    },
-                    colors = SwitchDefaults.colors(
-                        checkedThumbColor = MaterialTheme.colorScheme.onPrimary,
-                        checkedTrackColor = MaterialTheme.colorScheme.primary,
-                        checkedIconColor = MaterialTheme.colorScheme.primary,
-                        uncheckedThumbColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                        uncheckedTrackColor = MaterialTheme.colorScheme.surfaceVariant,
-                        uncheckedIconColor = MaterialTheme.colorScheme.surfaceVariant
-                    )
+                    enabled = settingsState.vibrationEnabled,
+                    onCheckedChange = onLongPressVibrationEnabledChange
                 )
             }
 
@@ -336,37 +280,9 @@ private fun SettingsContent(
                     text = "Auto Reconnect",
                     style = MaterialTheme.typography.titleMedium
                 )
-                Switch(
+                AnimatedHapticSwitch(
                     checked = settingsState.autoReconnect,
-                    onCheckedChange = {
-                        if (it) {
-                            haptic.performHapticFeedback(HapticFeedbackType.GestureThresholdActivate)
-                        } else {
-                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                        }
-                        onAutoReconnectChange(it)
-                    },
-                    thumbContent = {
-                        AnimatedContent(
-                            targetState = settingsState.autoReconnect,
-                            transitionSpec = { fadeIn(tween(100)) togetherWith fadeOut(tween(100)) },
-                            label = "switch_thumb_icon"
-                        ) { isSelected ->
-                            Icon(
-                                imageVector = if (isSelected) Icons.Rounded.Check else Icons.Rounded.Close,
-                                contentDescription = null,
-                                modifier = Modifier.size(SwitchDefaults.IconSize)
-                            )
-                        }
-                    },
-                    colors = SwitchDefaults.colors(
-                        checkedThumbColor = MaterialTheme.colorScheme.onPrimary,
-                        checkedTrackColor = MaterialTheme.colorScheme.primary,
-                        checkedIconColor = MaterialTheme.colorScheme.primary,
-                        uncheckedThumbColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                        uncheckedTrackColor = MaterialTheme.colorScheme.surfaceVariant,
-                        uncheckedIconColor = MaterialTheme.colorScheme.surfaceVariant
-                    )
+                    onCheckedChange = onAutoReconnectChange
                 )
             }
 
@@ -382,37 +298,9 @@ private fun SettingsContent(
                     text = "Auto Connect on app startup",
                     style = MaterialTheme.typography.titleMedium
                 )
-                Switch(
+                AnimatedHapticSwitch(
                     checked = settingsState.autoConnectOnStartup,
-                    onCheckedChange = {
-                        if (it) {
-                            haptic.performHapticFeedback(HapticFeedbackType.GestureThresholdActivate)
-                        } else {
-                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                        }
-                        onAutoConnectOnStartupChange(it)
-                    },
-                    thumbContent = {
-                        AnimatedContent(
-                            targetState = settingsState.autoConnectOnStartup,
-                            transitionSpec = { fadeIn(tween(100)) togetherWith fadeOut(tween(100)) },
-                            label = "switch_thumb_icon"
-                        ) { isSelected ->
-                            Icon(
-                                imageVector = if (isSelected) Icons.Rounded.Check else Icons.Rounded.Close,
-                                contentDescription = null,
-                                modifier = Modifier.size(SwitchDefaults.IconSize)
-                            )
-                        }
-                    },
-                    colors = SwitchDefaults.colors(
-                        checkedThumbColor = MaterialTheme.colorScheme.onPrimary,
-                        checkedTrackColor = MaterialTheme.colorScheme.primary,
-                        checkedIconColor = MaterialTheme.colorScheme.primary,
-                        uncheckedThumbColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                        uncheckedTrackColor = MaterialTheme.colorScheme.surfaceVariant,
-                        uncheckedIconColor = MaterialTheme.colorScheme.surfaceVariant
-                    )
+                    onCheckedChange = onAutoConnectOnStartupChange
                 )
             }
 
@@ -428,37 +316,9 @@ private fun SettingsContent(
                     text = "Use volume buttons to control server volume",
                     style = MaterialTheme.typography.titleMedium
                 )
-                Switch(
+                AnimatedHapticSwitch(
                     checked = settingsState.volumeButtonsAction == VolumeButtonsAction.APP_CONTROL,
-                    onCheckedChange = {
-                        if (it) {
-                            haptic.performHapticFeedback(HapticFeedbackType.GestureThresholdActivate)
-                        } else {
-                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                        }
-                        onVolumeButtonsActionChange(if (it) VolumeButtonsAction.APP_CONTROL else VolumeButtonsAction.SYSTEM_VOLUME)
-                    },
-                    thumbContent = {
-                        AnimatedContent(
-                            targetState = settingsState.volumeButtonsAction == VolumeButtonsAction.APP_CONTROL,
-                            transitionSpec = { fadeIn(tween(100)) togetherWith fadeOut(tween(100)) },
-                            label = "switch_thumb_icon"
-                        ) { isSelected ->
-                            Icon(
-                                imageVector = if (isSelected) Icons.Rounded.Check else Icons.Rounded.Close,
-                                contentDescription = null,
-                                modifier = Modifier.size(SwitchDefaults.IconSize)
-                            )
-                        }
-                    },
-                    colors = SwitchDefaults.colors(
-                        checkedThumbColor = MaterialTheme.colorScheme.onPrimary,
-                        checkedTrackColor = MaterialTheme.colorScheme.primary,
-                        checkedIconColor = MaterialTheme.colorScheme.primary,
-                        uncheckedThumbColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                        uncheckedTrackColor = MaterialTheme.colorScheme.surfaceVariant,
-                        uncheckedIconColor = MaterialTheme.colorScheme.surfaceVariant
-                    )
+                    onCheckedChange = { onVolumeButtonsActionChange(if (it) VolumeButtonsAction.APP_CONTROL else VolumeButtonsAction.SYSTEM_VOLUME) }
                 )
             }
 
@@ -509,37 +369,9 @@ private fun SettingsContent(
                     text = "AMOLED black background",
                     style = MaterialTheme.typography.titleMedium
                 )
-                Switch(
+                AnimatedHapticSwitch(
                     checked = settingsState.amoledDarkTheme,
-                    onCheckedChange = {
-                        if (it) {
-                            haptic.performHapticFeedback(HapticFeedbackType.GestureThresholdActivate)
-                        } else {
-                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                        }
-                        onAmoledDarkThemeChange(it)
-                    },
-                    thumbContent = {
-                        AnimatedContent(
-                            targetState = settingsState.amoledDarkTheme,
-                            transitionSpec = { fadeIn(tween(100)) togetherWith fadeOut(tween(100)) },
-                            label = "switch_thumb_icon"
-                        ) { isSelected ->
-                            Icon(
-                                imageVector = if (isSelected) Icons.Rounded.Check else Icons.Rounded.Close,
-                                contentDescription = null,
-                                modifier = Modifier.size(SwitchDefaults.IconSize)
-                            )
-                        }
-                    },
-                    colors = SwitchDefaults.colors(
-                        checkedThumbColor = MaterialTheme.colorScheme.onPrimary,
-                        checkedTrackColor = MaterialTheme.colorScheme.primary,
-                        checkedIconColor = MaterialTheme.colorScheme.primary,
-                        uncheckedThumbColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                        uncheckedTrackColor = MaterialTheme.colorScheme.surfaceVariant,
-                        uncheckedIconColor = MaterialTheme.colorScheme.surfaceVariant
-                    )
+                    onCheckedChange = onAmoledDarkThemeChange
                 )
             }
         }
